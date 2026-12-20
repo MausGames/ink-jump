@@ -9,7 +9,7 @@
 #include "engine/data_transform_3d.glsl"
 
 
-smooth varying vec3 v_v3Relative;
+smooth varying highp vec3 v_v3Relative;
 
 
 void VertexMain()

@@ -85,7 +85,7 @@ void CArrow::Move()
     m_vOldPos = this->GetPosition().xy();
     m_bJumped = false;
 
-    m_fLastDelay.UpdateMax(-1.0f, 0.0f);
+    m_fLastDelay.UpdateMax0(-1.0f);
     if(!m_fLastDelay) m_pLastWall = NULL;
 
     coreVector2 vMove   = coreVector2(0.0f,0.0f);
@@ -243,7 +243,7 @@ void CArrow::Move()
     }
     else if(!m_pCurWall)
     {
-        m_fRotation.UpdateMax(-1.0f, 0.0f);
+        m_fRotation.UpdateMax0(-1.0f);
 
         const coreVector2 vDir = this->GetDirection().xy();
         const coreVector2 vOri = coreVector2::Direction(LERPBR(0.0f*PI, 2.0f*PI, m_fRotation));
@@ -291,7 +291,7 @@ void CArrow::__MoveEyes()
 {
     constexpr coreVector2 vSize = (ARROW_EYE_SIZE_WHITE - ARROW_EYE_SIZE_BLACK) * 0.5f;
 
-    const coreFloat fAngle = FMODR(m_vView.MapToAxisInv(this->GetDirection().xy()).Angle() + CORE_MATH_PRECISION, -PI, PI);   // # add small delta to prevent issues with invalid tangents (PI*0.5f & PI*1.5f)
+    const coreFloat fAngle = FMODR(m_vView.MapToAxisInv(this->GetDirection().xy()).Angle() + EPSILON, -PI, PI);   // # add small delta to prevent issues with invalid tangents (PI*0.5f & PI*1.5f)
     const coreFloat fTan   = TAN(fAngle + (PI*0.5f));
     const coreFloat fPos   = (vSize.x * vSize.y) / SQRT(POW2(vSize.y) + POW2(vSize.x) * POW2(fTan)) * -SIGN(fAngle);
 
@@ -299,7 +299,7 @@ void CArrow::__MoveEyes()
 
     for(coreUintW i = 0u; i < ARROW_EYES; ++i)
     {
-        const coreVector2 vSide = coreVector2((i ? -1.0f : 1.0f) * ARROW_EYE_MARGIN, 0.0f);
+        const coreVector2 vSide = coreVector2(NEG(i) * ARROW_EYE_MARGIN, 0.0f);
 
         m_aEyeWhite[i].SetPosition (this->GetPosition() + coreVector3(vSide.MapToAxis(this->GetDirection().xy()), 0.0f));
         m_aEyeWhite[i].SetDirection(this->GetDirection());
@@ -320,5 +320,5 @@ coreVector2 CArrow::__CalcStickyPos()const
     ASSERT(m_pCurWall)
     return m_pCurWall->GetPosition ().xy() +
            m_pCurWall->GetDirection().xy().Rotated90() * m_Sticky.fOffset +
-           m_pCurWall->GetDirection().xy() * (m_pCurWall->GetVisualRange().yx().MapStepRotated90(m_Sticky.iSide).x * (1.0f + CORE_MATH_PRECISION));
+           m_pCurWall->GetDirection().xy() * (m_pCurWall->GetVisualRange().yx().MapStepRotated90(m_Sticky.iSide).x * (1.0f + EPSILON));
 }

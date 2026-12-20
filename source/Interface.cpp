@@ -11,7 +11,7 @@
 
 // ****************************************************************
 // 
-static coreRichText::coreAnim AnimateFunc(const coreRichText::coreCharacter& oCharacter, void* pData)
+static coreRichText::coreAnim AnimateFunc(const coreRichText& oRichText, const coreRichText::coreCharacter& oCharacter, void* pData)
 {
     const coreFloat   fTime  = Core::System->GetTotalTimeFloat(2.0*PI_D) * 2.0f;
     const coreVector2 vShift = coreVector2::Direction(fTime + I_TO_F(oCharacter.iOrder) * GA) * 0.003f;
@@ -107,11 +107,11 @@ void CInterface::Render()
 // ****************************************************************
 void CInterface::Move()
 {
-    m_fIntroValue.UpdateMax(-0.5f, 0.0f);
+    m_fIntroValue.UpdateMax0(-0.5f);
 
     if(m_bOutro)
     {
-        m_fOutroValue.UpdateMin(0.5f, 1.0f);
+        m_fOutroValue.UpdateMin1(0.5f);
 
         const coreFloat fTime = g_pGame->GetTime();
         m_Record.SetText(PRINT("%02u:%02u.%02u", F_TO_UI(fTime) / 60u, F_TO_UI(fTime) % 60u, F_TO_UI(FRACT(fTime) * 100.0f)));

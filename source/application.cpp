@@ -68,7 +68,8 @@ void CoreApp::Setup()
     Core::Manager::Resource->Load<coreSound>  ("jump.opus",               CORE_RESOURCE_UPDATE_AUTO,   "data/sounds/jump.opus", CORE_SOUND_LOAD_MULAW);
     Core::Manager::Resource->Load<coreSound>  ("stick.opus",              CORE_RESOURCE_UPDATE_AUTO,   "data/sounds/stick.opus", CORE_SOUND_LOAD_MULAW);
 
-    Core::Manager::Resource->Load<coreFont>   ("inkpoint.ttf",            CORE_RESOURCE_UPDATE_AUTO,   "data/fonts/inkpoint.ttf");
+    d_cast<coreFont*>(Core::Manager::Resource->Load<coreFont>("inkpoint.ttf", CORE_RESOURCE_UPDATE_AUTO, "data/fonts/inkpoint.ttf")->GetRawResource())
+        ->Finish();
 
     d_cast<coreProgram*>(Core::Manager::Resource->Load<coreProgram>("effect_canvas_program", CORE_RESOURCE_UPDATE_AUTO, NULL)->GetRawResource())
         ->AttachShader("effect_canvas.vert")

@@ -176,13 +176,13 @@ void CGame::__Setup()
     vCursor.y += 10.0f;
     for(coreUintW i = 0u; i < 50u; ++i)
     {
-        this->__CreateWall()->Configure(0u, 0u, coreVector2(Core::Rand->Float(30.0f) * ((i % 2u) ? 1.0f : -1.0f), I_TO_F(i) * 2.0f) + vCursor, 5.0f, coreVector2(0.0f,1.0f), 0.0f, 0.0f, 0.0f);
+        this->__CreateWall()->Configure(0u, 0u, coreVector2(Core::Rand->Float(30.0f) * POS(i % 2u), I_TO_F(i) * 2.0f) + vCursor, 5.0f, coreVector2(0.0f,1.0f), 0.0f, 0.0f, 0.0f);
     }
 
     vCursor.y += 100.0f;
     for(coreUintW i = 0u; i < 50u; ++i)
     {
-        this->__CreateWall()->Configure(2u, 0u, coreVector2(Core::Rand->Float(60.0f) * ((i % 2u) ? 1.0f : -1.0f), I_TO_F(i) * 2.0f) + vCursor, 5.0f, coreVector2(0.0f,1.0f), 0.0f, 10.0f * (((i/2u) % 2u) ? 1.0f : -1.0f), 60.0f);
+        this->__CreateWall()->Configure(2u, 0u, coreVector2(Core::Rand->Float(60.0f) * POS(i % 2u), I_TO_F(i) * 2.0f) + vCursor, 5.0f, coreVector2(0.0f,1.0f), 0.0f, 10.0f * POS((i/2u) % 2u), 60.0f);
     }
 
     vCursor.y += 106.0f;

@@ -84,7 +84,7 @@ void CWall::Move()
         break;
     }
 
-    m_fBounce.UpdateMax(-3.0f, 0.0f);
+    m_fBounce.UpdateMax0(-3.0f);
 
     this->SetSize(coreVector3(m_fBaseSize, 1.0f, 0.5f) + (BLENDBR(m_fBounce) * 0.3f));
 

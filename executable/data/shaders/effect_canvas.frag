@@ -11,7 +11,7 @@
 
 uniform highp float u_v1Time;
 
-smooth varying vec3 v_v3Relative;
+smooth varying highp vec3 v_v3Relative;
 
 
 void FragmentMain()

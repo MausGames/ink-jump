@@ -9,7 +9,7 @@
 #include "engine/data_transform_3d.glsl"
 
 
-smooth varying float v_v1Height;
+smooth varying highp float v_v1Height;
 
 
 void VertexMain()
