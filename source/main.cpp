@@ -10,6 +10,8 @@
 
 coreMusicPlayer g_aMusicPlayer[3] = {};
 
+static coreBool s_bClearInput = false;
+
 STATIC_MEMORY(CInterface, g_pInterface)
 STATIC_MEMORY(CCanvas,    g_pCanvas)
 STATIC_MEMORY(CPath,      g_pPath)
@@ -86,18 +88,27 @@ void CoreApp::Move()
         Core::Reshape();
     }
 
+    if(s_bClearInput) Core::Input->ClearButtonAll();
+    s_bClearInput = g_pGame->IsPaused();
+
     g_pInterface->Move();
     g_pCanvas   ->Move();
-    g_pGame     ->Move();
-    g_pPath     ->Move();
+
+    if(!g_pGame->IsPaused())
+    {
+        g_pGame->Move();
+    }
+
+    g_pPath->Move();
 
     const coreFloat fProgress = g_pGame->GetProgress();
     const coreFloat fStep1    = STEPH3(350.0f, 450.0f, fProgress);
     const coreFloat fStep2    = STEPH3(650.0f, 750.0f, fProgress);
+    const coreFloat fBase     = g_pGame->IsPaused() ? 0.5f : 1.0f;
 
-    g_aMusicPlayer[0].SetVolume(1.0f - fStep1);
-    g_aMusicPlayer[1].SetVolume(       fStep1 - fStep2);
-    g_aMusicPlayer[2].SetVolume(                fStep2);
+    g_aMusicPlayer[0].SetVolume((1.0f - fStep1)          * fBase);
+    g_aMusicPlayer[1].SetVolume((       fStep1 - fStep2) * fBase);
+    g_aMusicPlayer[2].SetVolume((                fStep2) * fBase);
 
     for(coreUintW i = 0u; i < ARRAY_SIZE(g_aMusicPlayer); ++i)
     {

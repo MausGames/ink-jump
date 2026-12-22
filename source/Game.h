@@ -48,6 +48,7 @@ public:
     inline coreBool IsStarted()const {return (m_bStarted);}
     inline coreBool IsEnded  ()const {return (m_Arrow.GetPosition().y >= m_fTop);}
     inline coreBool IsRunning()const {return (this->IsStarted() && !this->IsEnded());}
+    inline coreBool IsPaused ()const {return (!Core::System->GetWinFocused() && this->IsRunning());}
 
     inline const coreFloat& GetProgress()const {return m_fProgress;}
     inline const coreFloat& GetTop     ()const {return m_fTop;}

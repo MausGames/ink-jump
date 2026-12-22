@@ -26,6 +26,9 @@ private:
 
     coreObject2D m_aBack[3];
 
+    coreFullscreen m_PauseLayer;
+    coreRichText   m_PauseText;
+
     coreBool m_bOutro;
     coreFlow m_fIntroValue;
     coreFlow m_fOutroValue;

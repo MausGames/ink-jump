@@ -33,6 +33,8 @@ CInterface::CInterface()noexcept
 , m_Message     ()
 , m_Record      ()
 , m_aBack       {}
+, m_PauseLayer  ()
+, m_PauseText   ()
 , m_bOutro      (false)
 , m_fIntroValue (2.5f)
 , m_fOutroValue (0.0f)
@@ -86,6 +88,15 @@ CInterface::CInterface()noexcept
     m_aBack[2].SetPosition(m_Message.GetPosition());
     m_aBack[2].SetSize    (coreVector2(1.0f,0.06f));
     m_aBack[2].SetCenter  (m_Message.GetCenter());
+
+    m_PauseLayer.DefineProgram("default_2d_program");
+    m_PauseLayer.DefineTexture(0u, "default_black.webp");
+    m_PauseLayer.SetColor4    (coreVector4(0.0f,0.0f,0.0f,0.5f));
+
+    m_PauseText.AssignStyle   (CORE_RICHTEXT_DEFAULT, "inkpoint.ttf", 80u, 4u);
+    m_PauseText.SetColor3     (INTERFACE_COLOR);
+    m_PauseText.SetText       ("PAUSE");
+    m_PauseText.SetAnimateFunc(NULL, AnimateFunc);
 }
 
 
@@ -101,6 +112,12 @@ void CInterface::Render()
     m_Name   .Render();
     m_Message.Render();
     m_Record .Render();
+
+    if(g_pGame->IsPaused())
+    {
+        m_PauseLayer.Render();
+        m_PauseText .Render();
+    }
 }
 
 
@@ -144,4 +161,9 @@ void CInterface::Move()
     {
         m_aBack[i].Move();
     }
+
+    m_PauseLayer.SetSize(Core::System->GetCanonSize());
+    m_PauseLayer.Move();
+
+    m_PauseText.Move();
 }
