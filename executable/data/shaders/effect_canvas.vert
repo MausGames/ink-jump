@@ -10,12 +10,13 @@
 
 
 smooth varying highp vec3 v_v3Relative;
+smooth varying highp vec2 v_v2SizeCoord;
 
 
 void VertexMain()
 {
-    gl_Position      = coreObject3DPositionLow();
-    v_av2TexCoord[0] = a_v2LowTexCoord * u_v3Size.xy;
+    gl_Position = coreObject3DPositionLow();
 
-    v_v3Relative = -(u_m4Camera * vec4(coreObject3DTransformLow(), 1.0)).xyz;
+    v_v3Relative  = -(u_m4Camera * vec4(coreObject3DTransformLow(), 1.0)).xyz;
+    v_v2SizeCoord = a_v2LowTexCoord * u_v3Size.xy;
 }
